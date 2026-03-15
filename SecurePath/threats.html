@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/threats.js" defer></script>
+  <title>SecurePath - Threat Case Studies</title>
+</head>
+
+<body class="page-threats">
+  <div class="cyber-lines"></div>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="homepage.html">
+        <img src="securepath.png" alt="SecurePath logo" class="brand-logo">
+      </a>
+      <nav class="topnav">
+        <a class="nav-item" href="quiz.html">
+          <i data-lucide="brain-circuit"></i><span>Quiz</span>
+        </a>
+        <a class="nav-item active" href="threats.html">
+          <i data-lucide="shield-alert"></i><span>Threats</span>
+        </a>
+        <a class="nav-item" href="habits.html">
+          <i data-lucide="shield-check"></i><span>Good Habits</span>
+        </a>
+        <a class="nav-item" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="threats-hero">
+      <div class="threats-hero-inner">
+        <div class="threats-hero-text">
+          <span class="threats-eyebrow">Real-world intelligence</span>
+          <h1>Threat Case Studies</h1>
+          <p>Explore 15 real-world cyber attack scenarios. Learn to spot the signs, make the right call, and understand what happened in actual incidents.</p>
+        </div>
+        <div class="threats-explored-bar">
+          <span id="explored-text">0 / 15 case studies explored</span>
+          <div class="explored-track"><div class="explored-fill" id="explored-fill" style="width:0%"></div></div>
+        </div>
+        <div class="threats-stats-strip">
+          <div class="t-stat">
+            <span class="t-stat-num">$4.88M</span>
+            <span class="t-stat-label">Average breach cost 2024 (IBM)</span>
+          </div>
+          <div class="t-stat">
+            <span class="t-stat-num">68%</span>
+            <span class="t-stat-label">Of breaches involve a human element (Verizon DBIR)</span>
+          </div>
+          <div class="t-stat">
+            <span class="t-stat-num">277 days</span>
+            <span class="t-stat-label">Average time to identify a breach (IBM)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <section class="threats-filter-bar">
+      <div class="filter-inner">
+        <span class="filter-label">Filter by type:</span>
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all">All <span class="pill-count" id="count-all">15</span></button>
+          <button class="filter-pill" data-filter="phishing">Phishing <span class="pill-count" id="count-phishing"></span></button>
+          <button class="filter-pill" data-filter="malware">Malware <span class="pill-count" id="count-malware"></span></button>
+          <button class="filter-pill" data-filter="social">Social Eng. <span class="pill-count" id="count-social"></span></button>
+          <button class="filter-pill" data-filter="network">Network <span class="pill-count" id="count-network"></span></button>
+          <button class="filter-pill" data-filter="data">Data Breach <span class="pill-count" id="count-data"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENARIO GRID -->
+    <section class="threats-main">
+      <div class="scenario-grid" id="scenarioGrid">
+
+        <!-- 1: PHISHING EMAIL / BEC -->
+        <article class="scenario" data-key="phishing" data-category="phishing" data-severity="critical">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-phishing">
+                <i data-lucide="mail-warning"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-critical">Critical</span>
+                  <span class="badge-category">Phishing</span>
+                  <span class="badge-year">Real incident</span>
+                </div>
+                <h3>Phishing Email &amp; Business Email Compromise</h3>
+                <p>Spoofed invoices tricked staff into transferring $120M in fraudulent payments.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You receive an "Accounts/IT" email saying an invoice is overdue and your account will be locked unless you "verify details" immediately.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Red flags to spot</h4>
+                  <ul>
+                    <li>Urgency language — "locked in 24 hours"</li>
+                    <li>Suspicious link or unexpected attachment</li>
+                    <li>Sender domain looks almost right (e.g. <code>accounts@c0mpany.com</code>)</li>
+                    <li>Request to bypass normal process</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>What do you do first?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="false">Click the link quickly to avoid the account lock</button>
+                  <button class="choice" data-correct="true">Check the sender domain, hover the link without clicking, then verify via the official site or a known phone number</button>
+                  <button class="choice" data-correct="false">Reply to the email asking whether it is real</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Financial Impact</span>
+                    <span class="impact-value">$120M+ stolen</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>A Lithuanian national sent spoofed invoices and BEC emails to Facebook and Google staff, convincing them to wire over $120 million into fraudulent accounts over two years.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.justice.gov/usao-sdny/pr/lithuanian-man-sentenced-5-years-prison-theft-over-120-million-fraudulent-business" target="_blank" rel="noopener">US DOJ – Sentencing release</a></li>
+                    <li><a href="https://www.fbi.gov/news/stories/ringleader-of-business-email-compromise-scheme-sentenced-012820" target="_blank" rel="noopener">FBI summary of the scheme</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>In the UK, forward suspicious emails to <a href="mailto:report@phishing.gov.uk">report@phishing.gov.uk</a> (NCSC).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2: RANSOMWARE -->
+        <article class="scenario" data-key="ransomware" data-category="malware" data-severity="critical">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-malware">
+                <i data-lucide="lock-keyhole"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-critical">Critical</span>
+                  <span class="badge-category">Malware</span>
+                  <span class="badge-year">NHS WannaCry 2017</span>
+                </div>
+                <h3>Ransomware Attachment</h3>
+                <p>One malicious file encrypted 80 NHS trusts, cancelling 19,000 appointments.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You open a "supplier_invoice.zip" sent to your work email. Moments later your files start changing extension to <code>.wcry</code> and nothing will open.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Warning signs</h4>
+                  <ul>
+                    <li>Unsolicited zip/macro-enabled file from unknown sender</li>
+                    <li>File extensions changing unexpectedly</li>
+                    <li>Sudden slowdown of PC or network</li>
+                    <li>Ransom note appearing on screen</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>Best immediate action?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="true">Immediately disconnect from the network (unplug ethernet / disable Wi-Fi), do NOT shut down, and call your IT/security team</button>
+                  <button class="choice" data-correct="false">Restart the computer and hope it resolves itself</button>
+                  <button class="choice" data-correct="false">Pay the ransom demand shown on screen</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Impact</span>
+                    <span class="impact-value">19,000 NHS appointments cancelled</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>The WannaCry ransomware worm spread through unpatched Windows systems in May 2017, crippling 80 NHS trusts across England. The £92M estimated cost was entirely preventable with patching and backups.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-ransomware-attack" target="_blank" rel="noopener">NCSC statement on WannaCry</a></li>
+                    <li><a href="https://learn.microsoft.com/en-us/security/ransomware/dart-ransomware-case-study" target="_blank" rel="noopener">Microsoft DART ransomware case study</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Keep systems patched and maintain offline backups — they are the single best defence against ransomware.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3: SOCIAL ENGINEERING CALL -->
+        <article class="scenario" data-key="social" data-category="social" data-severity="high">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-social">
+                <i data-lucide="phone-call"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-high">High</span>
+                  <span class="badge-category">Social Engineering</span>
+                  <span class="badge-year">Scattered Spider 2023</span>
+                </div>
+                <h3>Social Engineering Helpdesk Call</h3>
+                <p>"Hi, it's IT…" — helpdesk manipulation led to MGM Resorts $100M breach.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You receive a call from someone claiming to be from the IT helpdesk. They say your account has been flagged and they need your password to run diagnostics urgently.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Red flags</h4>
+                  <ul>
+                    <li>Unsolicited call claiming to be IT</li>
+                    <li>Request for your password or MFA code</li>
+                    <li>Pressure to act immediately</li>
+                    <li>Request to install remote access software</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>Correct response?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="true">Hang up and call IT back using the official number from your organisation's intranet — never the number the caller gave you</button>
+                  <button class="choice" data-correct="false">Share your password so they can verify your identity and fix the issue</button>
+                  <button class="choice" data-correct="false">Install the remote access tool they request to allow them to help</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Financial Impact</span>
+                    <span class="impact-value">~$100M operational losses</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>In 2023, the Scattered Spider group called MGM Resorts' IT helpdesk, impersonated an employee found on LinkedIn, and convinced staff to reset MFA. This gave them access to MGM systems, disrupting hotel operations for 10 days.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" target="_blank" rel="noopener">CISA Advisory: Scattered Spider (AA23-320A)</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Legitimate IT staff will never ask for your password. Always verify callers via official internal channels.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4: PUBLIC DEVICES / CHARGING -->
+        <article class="scenario" data-key="devices" data-category="network" data-severity="medium">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-network">
+                <i data-lucide="usb"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-medium">Medium</span>
+                  <span class="badge-category">Network / Device</span>
+                  <span class="badge-year">Guidance</span>
+                </div>
+                <h3>Devices &amp; Public Charging Ports</h3>
+                <p>USB "juice jacking" and open Wi-Fi risks when travelling or working remotely.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Guidance</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You are at an airport and your phone battery is at 5%. You spot a free public USB charging port on a bench. You also need to join the free Wi-Fi to send an important work email.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Risks present</h4>
+                  <ul>
+                    <li>USB port can carry data — "juice jacking" malware</li>
+                    <li>Open Wi-Fi can be monitored or spoofed</li>
+                    <li>Bluetooth left on and discoverable</li>
+                    <li>Screen visible to others — shoulder surfing</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>Best secure choice?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="true">Use your own charger in a power socket (or a power bank), use a VPN on public Wi-Fi, and turn Bluetooth off when not in use</button>
+                  <button class="choice" data-correct="false">Plug into any public USB port — it's just power, nothing to worry about</button>
+                  <button class="choice" data-correct="false">Leave Bluetooth discoverable so your devices sync automatically</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Risk level</span>
+                    <span class="impact-value">Medium — rising with travel</span>
+                  </div>
+                  <h4>Official guidance</h4>
+                  <p>The FBI and CISA have both warned against public USB charging ports after documented juice-jacking attacks at airports and hotels.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.ncsc.gov.uk/collection/device-security-guidance" target="_blank" rel="noopener">NCSC: Device Security Guidance</a></li>
+                    <li><a href="https://www.cisa.gov/resources-tools/resources/mobile-communications-best-practice-guidance" target="_blank" rel="noopener">CISA: Mobile communications best practices</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Carry a USB data-blocker (USB condom) if you must use public ports. They allow power only, blocking data transfer.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5: QR CODE PHISHING (QUISHING) -->
+        <article class="scenario" data-key="quishing" data-category="phishing" data-severity="high">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-phishing">
+                <i data-lucide="qr-code"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-high">High</span>
+                  <span class="badge-category">Phishing</span>
+                  <span class="badge-year">2023 – 2024 surge</span>
+                </div>
+                <h3>QR Code Phishing (Quishing)</h3>
+                <p>Malicious QR codes in emails and physical spaces bypass traditional link filters.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You receive a work email from "Microsoft" saying your MFA needs to be re-verified. Instead of a link, the email contains a QR code and asks you to scan it with your phone to complete verification.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Red flags</h4>
+                  <ul>
+                    <li>Unsolicited email asking you to scan a QR code</li>
+                    <li>QR codes hide the destination URL until scanned</li>
+                    <li>Urgency — "verify now or lose access"</li>
+                    <li>Your phone may have weaker security than your work laptop</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>What do you do?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="false">Scan the QR code and log in — it looks like the real Microsoft login page</button>
+                  <button class="choice" data-correct="true">Do not scan. Navigate directly to the official Microsoft account portal and check MFA settings there, and report the email to IT</button>
+                  <button class="choice" data-correct="false">Forward the email to a colleague to check if it looks real</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Trend</span>
+                    <span class="impact-value">587% increase in 2023 (Abnormal Security)</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>In 2023, Microsoft itself was impersonated in large-scale quishing campaigns targeting executives. The QR codes led to convincing AiTM (adversary-in-the-middle) phishing pages that captured MFA tokens in real time, bypassing multi-factor authentication entirely.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.ncsc.gov.uk/guidance/phishing" target="_blank" rel="noopener">NCSC: Phishing guidance</a></li>
+                    <li><a href="https://www.cisa.gov/topics/cyber-threats-and-advisories/phishing" target="_blank" rel="noopener">CISA: Phishing threats overview</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Preview QR code URLs before visiting — most phone cameras show the destination. Never scan unexpected QR codes in unsolicited emails.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6: CEO FRAUD / WHALING -->
+        <article class="scenario" data-key="whaling" data-category="phishing" data-severity="critical">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-phishing">
+                <i data-lucide="user-x"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-critical">Critical</span>
+                  <span class="badge-category">Phishing</span>
+                  <span class="badge-year">Ubiquiti Networks 2015</span>
+                </div>
+                <h3>CEO Fraud &amp; Whaling</h3>
+                <p>Attackers impersonated the CEO to steal $46.7M from Ubiquiti Networks.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You work in the finance team and receive an email appearing to be from your CEO marked "Strictly Confidential". It instructs you to urgently wire £200,000 to a new overseas supplier account, asking you not to use normal approval channels as it is a sensitive acquisition.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Red flags</h4>
+                  <ul>
+                    <li>Request bypasses normal financial approval processes</li>
+                    <li>"Do not tell anyone" instruction</li>
+                    <li>Unusual urgency from a senior leader</li>
+                    <li>New or unfamiliar overseas account details</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>What do you do?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="false">Transfer the funds immediately — the CEO is asking and it seems urgent</button>
+                  <button class="choice" data-correct="true">Do not transfer. Call the CEO directly on their known number to verify, and escalate through your normal financial controls</button>
+                  <button class="choice" data-correct="false">Reply to the email asking for more details before transferring</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Financial Impact</span>
+                    <span class="impact-value">$46.7M stolen</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>In 2015, Ubiquiti Networks lost $46.7 million when attackers impersonated both the CEO and a lawyer in a series of spoofed emails convincing finance staff to wire funds to accounts in multiple countries. Only $8.1M was recovered.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/business-email-compromise" target="_blank" rel="noopener">FBI: Business Email Compromise guidance</a></li>
+                    <li><a href="https://www.ncsc.gov.uk/guidance/business-email-compromise" target="_blank" rel="noopener">NCSC: Business Email Compromise</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Any large or unusual payment request must always follow standard authorisation processes — especially when asked to bypass them.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7: CREDENTIAL STUFFING -->
+        <article class="scenario" data-key="credential" data-category="data" data-severity="high">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-data">
+                <i data-lucide="key-round"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-high">High</span>
+                  <span class="badge-category">Data Breach</span>
+                  <span class="badge-year">Ongoing</span>
+                </div>
+                <h3>Credential Stuffing Attack</h3>
+                <p>Billions of leaked passwords are used to automatically break into other accounts you own.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> A site you signed up for years ago is hacked and your email and password are leaked online. You use the same password on several other websites, including your work email.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Risk factors</h4>
+                  <ul>
+                    <li>Reusing passwords across multiple sites</li>
+                    <li>Using simple, guessable passwords</li>
+                    <li>Not having MFA enabled</li>
+                    <li>Not monitoring breach notification services</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>Best response after learning about the breach?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="true">Immediately change the password on every site where you used it, enable MFA on all important accounts, and use a password manager to create unique passwords going forward</button>
+                  <button class="choice" data-correct="false">Only change the password on the site that was breached</button>
+                  <button class="choice" data-correct="false">Wait and see if anything suspicious happens</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Scale</span>
+                    <span class="impact-value">10 billion+ credentials leaked (2024 RockYou2024)</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>In 2024, the "RockYou2024" file leaked nearly 10 billion unique plaintext passwords compiled from thousands of past breaches. Attackers run these automatically against banks, email providers, and corporate logins — a process called "credential stuffing".</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned — check your email</a></li>
+                    <li><a href="https://www.ncsc.gov.uk/collection/passwords/updating-your-approach" target="_blank" rel="noopener">NCSC: Password guidance</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Use a password manager (Bitwarden, 1Password) to generate and store unique passwords. Never reuse passwords.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8: INSIDER THREAT -->
+        <article class="scenario" data-key="insider" data-category="social" data-severity="high">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-social">
+                <i data-lucide="user-round-x"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-high">High</span>
+                  <span class="badge-category">Social Engineering</span>
+                  <span class="badge-year">Tesla 2023</span>
+                </div>
+                <h3>Insider Threat</h3>
+                <p>A trusted employee leaked data on 75,000 people — insider threats are often overlooked.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> A colleague with legitimate system access has been passed over for promotion and is visibly unhappy. You notice them downloading large volumes of customer data to a USB drive after hours. They say "it's for a project".</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Warning signs</h4>
+                  <ul>
+                    <li>Unusual data access or downloading outside normal duties</li>
+                    <li>Copying data to personal devices or drives</li>
+                    <li>Accessing systems at unusual hours</li>
+                    <li>Recent grievance, resignation notice, or redundancy</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>What should you do?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="false">Ignore it — they have a legitimate account, so it must be fine</button>
+                  <button class="choice" data-correct="false">Confront the colleague directly and ask them to stop</button>
+                  <button class="choice" data-correct="true">Report your concerns confidentially to your manager or security team without confronting the individual — let them investigate</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">People affected</span>
+                    <span class="impact-value">75,735 employees (Tesla, 2023)</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>In 2023, two former Tesla employees exfiltrated the personal data of over 75,000 people — including names, addresses, and Social Security numbers — and shared it with a German newspaper. Tesla discovered the leak only after the newspaper contacted them. GDPR regulators were notified.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.cisa.gov/insider-threat-mitigation" target="_blank" rel="noopener">CISA: Insider Threat Mitigation</a></li>
+                    <li><a href="https://www.ncsc.gov.uk/collection/insider-risk" target="_blank" rel="noopener">NCSC: Insider Risk guidance</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Insider threats cause 20% of all data breaches (Verizon DBIR). The principle of least privilege — only giving access needed for the role — is the key control.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9: SUPPLY CHAIN ATTACK -->
+        <article class="scenario" data-key="supplychain" data-category="malware" data-severity="critical">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-malware">
+                <i data-lucide="git-branch-plus"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-critical">Critical</span>
+                  <span class="badge-category">Malware</span>
+                  <span class="badge-year">SolarWinds 2020</span>
+                </div>
+                <h3>Supply Chain Attack</h3>
+                <p>Attackers hid malware in a trusted software update — reaching 18,000 organisations.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> Your IT team routinely installs updates for a widely-used network monitoring tool. Unbeknownst to anyone, attackers had compromised the vendor's build server months earlier and embedded malware inside the signed, legitimate update.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Why this is hard to spot</h4>
+                  <ul>
+                    <li>The update is digitally signed by a trusted vendor</li>
+                    <li>Malware may lie dormant for weeks before activating</li>
+                    <li>Attack originates from a trusted third party</li>
+                    <li>Traditional antivirus may not flag signed software</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>Which practice best reduces supply chain risk?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="false">Trust all vendor updates automatically — they are digitally signed</button>
+                  <button class="choice" data-correct="true">Maintain network monitoring for unusual outbound traffic, apply zero-trust principles, audit third-party vendor security postures, and stage updates in test environments first</button>
+                  <button class="choice" data-correct="false">Stop applying all software updates to avoid the risk</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Organisations compromised</span>
+                    <span class="impact-value">18,000+ including US DoD &amp; Treasury</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>Russian state-sponsored hackers (APT29 / Cozy Bear) breached SolarWinds' build environment and inserted the "SUNBURST" backdoor into Orion platform updates distributed in 2020. The malware remained undetected for 9 months, compromising US government departments, Microsoft, and thousands of enterprises globally.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a" target="_blank" rel="noopener">CISA Advisory: SolarWinds (AA20-352A)</a></li>
+                    <li><a href="https://www.ncsc.gov.uk/guidance/supply-chain-security" target="_blank" rel="noopener">NCSC: Supply chain security guidance</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Zero trust architecture — "never trust, always verify" — is the best strategic defence against supply chain attacks.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10: MAN-IN-THE-MIDDLE -->
+        <article class="scenario" data-key="mitm" data-category="network" data-severity="medium">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-network">
+                <i data-lucide="wifi-off"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-medium">Medium</span>
+                  <span class="badge-category">Network</span>
+                  <span class="badge-year">Common threat</span>
+                </div>
+                <h3>Man-in-the-Middle (Public Wi-Fi)</h3>
+                <p>Attackers intercept unencrypted traffic on open networks to steal credentials and session tokens.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Guidance</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You are in a coffee shop and connect to "CafeWifi_Free". You log into your work email and make a bank transfer. What you don't know: a nearby attacker has set up a hotspot with the same name and is intercepting all your traffic.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Risk indicators</h4>
+                  <ul>
+                    <li>Open Wi-Fi networks with no password</li>
+                    <li>Multiple networks with very similar names (evil twin)</li>
+                    <li>Accessing sensitive accounts on public networks</li>
+                    <li>Sites without HTTPS (padlock missing in browser)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>Which combination best protects you?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="true">Use a trusted VPN, only visit HTTPS sites, avoid banking or work logins on public Wi-Fi, and use your mobile data hotspot for sensitive tasks</button>
+                  <button class="choice" data-correct="false">Check the Wi-Fi name matches the cafe sign and then connect — it must be safe</button>
+                  <button class="choice" data-correct="false">Only check the padlock icon in the browser — that is sufficient protection</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Attack vector</span>
+                    <span class="impact-value">Any open / unsecured Wi-Fi network</span>
+                  </div>
+                  <h4>How it works</h4>
+                  <p>A MitM attack positions the attacker between you and the internet. On open Wi-Fi, tools like Ettercap or a simple rogue hotspot allow attackers to read unencrypted traffic, inject malicious content into pages, or steal session cookies — giving access to accounts without ever needing your password.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.ncsc.gov.uk/guidance/Wi-Fi" target="_blank" rel="noopener">NCSC: Wi-Fi guidance</a></li>
+                    <li><a href="https://www.cisa.gov/tips/st05-003" target="_blank" rel="noopener">CISA: Protecting yourself on public Wi-Fi</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>A VPN encrypts all traffic between your device and the internet — even on public Wi-Fi. It is the single most effective protection.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11: TWITTER/X 2020 HACK -->
+        <article class="scenario" data-key="twitter2020" data-category="social" data-severity="critical">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-social">
+                <i data-lucide="users-round"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-critical">Critical</span>
+                  <span class="badge-category">Social Engineering</span>
+                  <span class="badge-year">Twitter/X 2020</span>
+                </div>
+                <h3>Twitter Insider Social Engineering</h3>
+                <p>A phone call to a Twitter employee handed attackers the keys to 130 high-profile accounts — including Obama, Biden, and Musk.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You receive a phone call from someone claiming to be from your company IT department. They know your name, team, and manager. They say there is an urgent system issue and need you to log into an internal admin tool using your credentials to help them fix it remotely.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Red flags to spot</h4>
+                  <ul>
+                    <li>Unsolicited call asking for credentials or admin access</li>
+                    <li>Caller has some internal knowledge (publicly available) but requests sensitive access</li>
+                    <li>Urgency framing — "we need this fixed right now"</li>
+                    <li>No way to independently verify the caller identity</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>The caller is polite, knowledgeable, and persistent. What do you do?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="false">Help them — they clearly know internal details so must be genuine IT staff</button>
+                  <button class="choice" data-correct="true">Politely end the call, then independently contact IT using the official helpdesk number from the company intranet to verify the request</button>
+                  <button class="choice" data-correct="false">Ask them to prove their identity by telling you your employee ID before continuing</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Accounts compromised</span>
+                    <span class="impact-value">130 verified accounts, $120K+ BTC stolen</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>In July 2020, teenagers used phone-based social engineering (vishing) to convince Twitter employees to give them access to internal admin tools. They impersonated Twitter IT support and targeted multiple employees until one complied. With admin access they hijacked 130 accounts — including Barack Obama, Joe Biden, Elon Musk, Bill Gates, and Apple — posting a bitcoin scam that netted $120,000 in hours.</p>
+                  <h4>Why employee knowledge did not protect them</h4>
+                  <p>Internal details (team names, manager names, office locations) are often findable on LinkedIn and company websites. Knowing these does not make a caller legitimate. Only an out-of-band callback to a verified number confirms identity.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.bbc.co.uk/news/technology-53445090" target="_blank" rel="noopener">BBC News: Twitter hack explained</a></li>
+                    <li><a href="https://blog.twitter.com/en_us/topics/company/2020/an-update-on-our-security-incident" target="_blank" rel="noopener">Twitter official post-incident report</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Always verify IT requests via a callback to the official helpdesk number — found on the company intranet, not provided by the caller. This one step would have prevented the entire Twitter breach.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12: COLONIAL PIPELINE 2021 -->
+        <article class="scenario" data-key="colonial" data-category="network" data-severity="critical">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-network">
+                <i data-lucide="wifi-off"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-critical">Critical</span>
+                  <span class="badge-category">Network</span>
+                  <span class="badge-year">Colonial Pipeline 2021</span>
+                </div>
+                <h3>VPN Without MFA — Ransomware Takeover</h3>
+                <p>One leaked password and a VPN with no multi-factor authentication caused a $4.4M ransom and fuel shortages across the US East Coast.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> Your company uses a VPN for remote access. It is protected by a username and password only — no second factor. A former employee account was never deactivated. The password for that account appears in a data breach database. An attacker now has everything they need to log in.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Security gaps that enabled this attack</h4>
+                  <ul>
+                    <li>VPN access with password only — no MFA</li>
+                    <li>Former employee accounts not deactivated on departure</li>
+                    <li>Password reused from a breached service</li>
+                    <li>No network segmentation — IT and OT systems on the same network</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>Which single control would have most likely prevented this specific attack?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="false">Requiring passwords to be at least 12 characters long</button>
+                  <button class="choice" data-correct="true">Enforcing multi-factor authentication on all VPN and remote access accounts — a stolen password alone would be insufficient to gain access</button>
+                  <button class="choice" data-correct="false">Installing antivirus software on all endpoints</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Financial and operational impact</span>
+                    <span class="impact-value">$4.4M ransom paid, 6-day US fuel supply disruption</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>In May 2021, the DarkSide ransomware group gained access to Colonial Pipeline — the largest US fuel pipeline — using a single compromised password found in a breached credential database. The VPN account had no multi-factor authentication enabled. DarkSide exfiltrated 100GB of data and deployed ransomware, forcing Colonial to shut down 5,500 miles of pipeline for six days. Colonial paid $4.4M in bitcoin (the US government later recovered $2.3M).</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.bbc.co.uk/news/business-57050690" target="_blank" rel="noopener">BBC: Colonial Pipeline attack explained</a></li>
+                    <li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a" target="_blank" rel="noopener">CISA Advisory AA21-131A</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>The FBI and CISA both identified the absence of MFA as the enabling factor. Enable MFA on every remote access point — VPN, RDP, cloud admin portals — without exception. Also deactivate all accounts immediately when employees leave.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13: UBER 2022 MFA FATIGUE -->
+        <article class="scenario" data-key="uber2022" data-category="social" data-severity="critical">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-social">
+                <i data-lucide="shield-x"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-critical">Critical</span>
+                  <span class="badge-category">Social Engineering</span>
+                  <span class="badge-year">Uber 2022</span>
+                </div>
+                <h3>MFA Fatigue &amp; Social Engineering</h3>
+                <p>An 18-year-old sent 50+ MFA push notifications until an Uber employee approved one — then impersonated IT to gain access to every internal system.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You receive a flood of unexpected MFA push notification requests on your authenticator app — none of which you initiated. Then you get a WhatsApp message from someone claiming to be IT support: "Hi, we are doing a security test. Please approve the MFA request." After an hour of notifications, you just want them to stop.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Warning signs</h4>
+                  <ul>
+                    <li>MFA requests you did not initiate — someone else has your password</li>
+                    <li>Unsolicited contact from "IT support" via personal messaging apps</li>
+                    <li>Pressure to approve a request to "stop the notifications"</li>
+                    <li>No legitimate MFA system sends dozens of consecutive requests</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>You have received 40+ MFA requests. The "IT support" contact says approving one request will stop them. What is the correct response?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="false">Approve one request to stop the bombardment — it is probably a system glitch</button>
+                  <button class="choice" data-correct="true">Do not approve any request. Report the MFA bombardment to IT security immediately — this is an active attack. Change your password via the official IT portal as your credentials have been compromised</button>
+                  <button class="choice" data-correct="false">Ignore all notifications and the WhatsApp message — they will stop eventually</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Systems accessed</span>
+                    <span class="impact-value">All internal Uber systems including AWS, GCP, Slack, HackerOne</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>In September 2022, an 18-year-old attacker bought an Uber contractor password from the dark web, then bombarded the contractor with MFA push notifications. After over an hour, the contractor approved one — stopping the notifications. The attacker then sent a WhatsApp message claiming to be Uber IT security and directed them to a fake page that captured a one-time code. With full access, they posted screenshots across Uber internal Slack channels and sent a message to the HackerOne security team announcing the breach.</p>
+                  <h4>MFA fatigue — what it means</h4>
+                  <p>MFA fatigue (also called MFA bombing) exploits the psychological desire to stop an annoying stimulus. Approving an unexpected MFA request is never safe, regardless of the circumstances. Number matching MFA (requiring you to type a code shown on screen into the app) defeats this attack.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.bbc.co.uk/news/technology-62978700" target="_blank" rel="noopener">BBC: Uber hack 2022 explained</a></li>
+                    <li><a href="https://www.uber.com/newsroom/security-update/" target="_blank" rel="noopener">Uber security update</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Never approve an MFA request you did not initiate — it means your password is compromised. Enable number-matching MFA where available, which prevents approval of requests the user did not initiate.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 14: LASTPASS 2022 -->
+        <article class="scenario" data-key="lastpass" data-category="data" data-severity="critical">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-data">
+                <i data-lucide="database-zap"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-critical">Critical</span>
+                  <span class="badge-category">Data Breach</span>
+                  <span class="badge-year">LastPass 2022</span>
+                </div>
+                <h3>Supply Chain — Developer Home Computer</h3>
+                <p>A developer home computer, compromised via a media player vulnerability, became the entry point that eventually exposed 25 million password manager vaults.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You work from home and use your personal laptop for work tasks. The laptop has your work credentials, a VPN client, and access to your company cloud development environment. You also use it for personal browsing and gaming. One day, a media player you installed months ago from a third-party site contains an unpatched vulnerability.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Risk factors in this scenario</h4>
+                  <ul>
+                    <li>Using the same device for high-privilege work access and personal browsing</li>
+                    <li>Software installed from third-party sources rather than official channels</li>
+                    <li>Unpatched applications creating a persistent exploit surface</li>
+                    <li>Personal home computer lacking corporate endpoint security controls</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>Which policy would best have prevented the initial compromise in this scenario?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="false">Requiring the developer to use a stronger password for their work accounts</button>
+                  <button class="choice" data-correct="false">Installing antivirus on the home computer</button>
+                  <button class="choice" data-correct="true">Providing a dedicated company-managed device for work with corporate endpoint security, strict software controls, and automatic patching — separating personal and work environments completely</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Data affected</span>
+                    <span class="impact-value">25M users, encrypted vault data and metadata stolen</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>In 2022, LastPass suffered a two-stage breach. First, attackers gained access to developer source code in August 2022. Then, using credentials stolen in that first breach, they targeted a senior DevOps engineer — specifically their home computer, which was running an unpatched version of the Plex media player software. The vulnerability allowed the attacker to install a keylogger that captured the engineer master password for a LastPass corporate vault, ultimately enabling theft of encrypted customer vault data and other sensitive information affecting over 25 million users.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://blog.lastpass.com/posts/notice-of-recent-security-incident" target="_blank" rel="noopener">LastPass official breach disclosure</a></li>
+                    <li><a href="https://www.bbc.co.uk/news/technology-63975948" target="_blank" rel="noopener">BBC: LastPass breach explained</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>Separate work and personal devices. Use company-managed hardware for all privileged access. Third-party software on personal devices represents an uncontrolled risk that corporate security tools cannot manage.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 15: MGM RESORTS 2023 -->
+        <article class="scenario" data-key="mgm2023" data-category="social" data-severity="critical">
+          <button class="scenario-top" type="button">
+            <div class="card-header-row">
+              <div class="card-icon-wrap card-icon-social">
+                <i data-lucide="phone-call"></i>
+              </div>
+              <div class="card-header-text">
+                <div class="card-badges">
+                  <span class="badge-severity sev-critical">Critical</span>
+                  <span class="badge-category">Social Engineering</span>
+                  <span class="badge-year">MGM Resorts 2023</span>
+                </div>
+                <h3>10-Minute LinkedIn Call — $100M Loss</h3>
+                <p>Scattered Spider used a single phone call to IT helpdesk, impersonating an employee found on LinkedIn, to gain initial access that cost MGM Resorts over $100 million.</p>
+              </div>
+            </div>
+            <span class="chev"><i data-lucide="chevron-down"></i></span>
+          </button>
+
+          <div class="scenario-body" hidden>
+            <div class="stepper">
+              <button class="step-btn" data-step="0"><span class="step-label">Situation</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="1"><span class="step-label">Your Choice</span></button>
+              <div class="step-connector"></div>
+              <button class="step-btn" data-step="2"><span class="step-label">Case Study</span></button>
+            </div>
+
+            <div class="step" data-step="0">
+              <div class="step-content">
+                <p class="step-situation"><strong>Situation:</strong> You work on the IT helpdesk. A caller says they are an MGM employee who has lost access to their account. They know the employee name, department, and manager — all visible on LinkedIn. They provide enough personal details that they seem convincing. They ask you to reset their multi-factor authentication so they can log back in.</p>
+                <div class="red-flags">
+                  <h4 class="red-flags-title"><i data-lucide="triangle-alert"></i> Red flags to spot</h4>
+                  <ul>
+                    <li>Request to reset MFA is high-risk — it hands over a security factor to an unverified caller</li>
+                    <li>Employee information on LinkedIn is not secret — anyone can look it up</li>
+                    <li>IT helpdesk is the most common initial target in social engineering attacks</li>
+                    <li>MFA resets must follow a strict identity verification process — never skip steps for a convincing caller</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="1" hidden>
+              <div class="step-content">
+                <p class="question"><strong>The caller is convincing and polite. They know all the right employee details. What is the correct action for an IT helpdesk operative?</strong></p>
+                <div class="choices">
+                  <button class="choice" data-correct="false">Reset their MFA — they clearly know the right employee information so they must be who they claim</button>
+                  <button class="choice" data-correct="true">Follow the full identity verification procedure regardless of how convincing the caller is — require in-person verification or a confirmed video call with manager co-authorisation for any MFA reset request. Never skip steps for a plausible caller</button>
+                  <button class="choice" data-correct="false">Ask them to call back later when you have time to verify properly</button>
+                </div>
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2" hidden>
+              <div class="step-content">
+                <div class="lesson">
+                  <div class="lesson-impact">
+                    <span class="impact-label">Financial impact</span>
+                    <span class="impact-value">$100M+ losses, 10 days operational disruption across all MGM properties</span>
+                  </div>
+                  <h4>What happened</h4>
+                  <p>In September 2023, Scattered Spider (a cybercriminal group, average age reported as 19-22) spent 10 minutes on a call to MGM Resorts IT helpdesk. Using information found on LinkedIn about an MGM employee, they convinced the helpdesk to reset that employee MFA. This initial access led to full domain compromise, deployment of ALPHV/BlackCat ransomware, and 10 days of operational disruption across MGM casinos and hotels. MGM refused to pay the ransom and took losses exceeding $100 million. The same group had successfully attacked Caesars Entertainment the previous week for a reported $15M ransom.</p>
+                  <h4>The Scattered Spider playbook</h4>
+                  <p>Scattered Spider specialises in targeting IT helpdesks, using LinkedIn OSINT, public company information, and native English-speaking social engineers to impersonate employees. They successfully attacked Twilio, Cloudflare, and dozens of other organisations the same way.</p>
+                  <h4>Key sources</h4>
+                  <ul class="source-links">
+                    <li><a href="https://www.bbc.co.uk/news/technology-66862974" target="_blank" rel="noopener">BBC: MGM Resorts cyber attack 2023</a></li>
+                    <li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" target="_blank" rel="noopener">CISA Advisory: Scattered Spider</a></li>
+                  </ul>
+                  <div class="lesson-tip">
+                    <i data-lucide="lightbulb"></i>
+                    <p>MFA reset requests are extremely high-risk actions. Implement a strict multi-step verification process: video call with manager co-authorisation, or in-person identity verification with ID. The cost of an extra 15 minutes of verification is zero compared to $100M in losses.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <!-- empty state -->
+      <p class="no-results" id="noResults" hidden>No scenarios match this filter.</p>
+    </section>
+
+  <!-- Good Habits CTA -->
+  <section class="threats-next-step">
+    <div class="tns-inner">
+      <div class="tns-icon"><i data-lucide="shield-check"></i></div>
+      <div class="tns-text">
+        <h3>Now you know the threats — build your defences</h3>
+        <p>Awareness alone isn&apos;t enough. Turn what you&apos;ve learned into concrete daily habits that attackers can&apos;t exploit.</p>
+      </div>
+      <div class="tns-actions">
+        <a class="tns-btn tns-primary" href="habits.html">
+          <i data-lucide="shield-check"></i> Good Habits
+        </a>
+        <a class="tns-btn tns-secondary" href="dashboard.html">
+          <i data-lucide="layout-dashboard"></i> My Results
+        </a>
+        <a class="tns-btn tns-ghost" href="homepage.html">
+          <i data-lucide="house"></i> Home
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">&#8679;</button>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand-name">SecurePath</p>
+        <p class="footer-year">&copy; 2026 SecurePath &mdash; Final Year Project</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="quiz.html">Quiz</a>
+        <span class="footer-sep">|</span>
+        <a href="threats.html">Threats</a>
+        <span class="footer-sep">|</span>
+        <a href="habits.html">Good Habits</a>
+        <span class="footer-sep">|</span>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="accessibility.html">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/particles.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

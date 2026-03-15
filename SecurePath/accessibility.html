@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecurePath - Accessibility Statement</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="cyber-lines"></div>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="homepage.html">
+      <img src="securepath.png" alt="SecurePath logo" class="brand-logo">
+    </a>
+    <nav class="topnav" role="navigation" aria-label="Main navigation">
+      <a class="nav-item" href="quiz.html"><i data-lucide="brain-circuit"></i><span>Quiz</span></a>
+      <a class="nav-item" href="threats.html"><i data-lucide="shield-alert"></i><span>Threats</span></a>
+      <a class="nav-item" href="habits.html"><i data-lucide="shield-check"></i><span>Good Habits</span></a>
+      <a class="nav-item" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+    </nav>
+  </div>
+</header>
+
+<script>lucide.createIcons();</script>
+
+<main id="main-content">
+  <section class="hero">
+    <h2>Accessibility Statement</h2>
+    <p>SecurePath is committed to making cybersecurity education accessible to everyone. This statement explains our approach and known limitations.</p>
+  </section>
+
+  <section class="policy-body how">
+    <div class="policy-inner">
+
+      <div class="policy-section">
+        <h3>Our Commitment</h3>
+        <p>SecurePath aims to conform to the <strong>Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong>. We believe accessible design is not a compromise — it makes the experience better for everyone.</p>
+        <p>This website was developed as a Final Year Project with accessibility considered throughout the design and build process.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3>Features We Have Implemented</h3>
+        <ul class="access-list">
+          <li>
+            <strong>Semantic HTML</strong> — Proper use of headings (<code>h1</code>–<code>h4</code>), landmarks (<code>main</code>, <code>nav</code>, <code>header</code>, <code>footer</code>), and lists for structured content.
+          </li>
+          <li>
+            <strong>Keyboard navigability</strong> — All interactive elements (buttons, links, form controls) are reachable and usable via keyboard alone using Tab, Enter, and Space.
+          </li>
+          <li>
+            <strong>ARIA labels</strong> — Live regions (<code>aria-live</code>) are used in the quiz to announce feedback to screen readers without page reload.
+          </li>
+          <li>
+            <strong>Alt text</strong> — All meaningful images include descriptive alt attributes. The logo includes alt="SecurePath logo".
+          </li>
+          <li>
+            <strong>Colour contrast</strong> — Text and interactive elements are designed to meet a minimum 4.5:1 contrast ratio against background colours.
+          </li>
+          <li>
+            <strong>Responsive design</strong> — All pages adapt to mobile, tablet, and desktop screen sizes without horizontal scrolling or content loss.
+          </li>
+          <li>
+            <strong>Reduced motion support</strong> — The site respects the <code>prefers-reduced-motion</code> media query. Animations are disabled for users who have requested reduced motion in their OS settings.
+          </li>
+          <li>
+            <strong>Focus indicators</strong> — Visible focus outlines are preserved for keyboard users. We do not suppress the default browser focus ring.
+          </li>
+          <li>
+            <strong>Language attribute</strong> — All pages declare <code>lang="en"</code> to assist screen readers in correct pronunciation.
+          </li>
+          <li>
+            <strong>Skip link</strong> — A skip-to-main-content link is available for screen reader and keyboard users at the top of each page (via keyboard focus).
+          </li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3>Known Limitations</h3>
+        <p>We are aware of the following areas where accessibility may not be fully achieved:</p>
+        <ul>
+          <li>The particle canvas background animation is purely decorative and has <code>aria-hidden</code> applied, but very high-contrast mode may interact with it unexpectedly.</li>
+          <li>The quiz stepper buttons on the Threats page use numbered labels (1, 2, 3) which may be less descriptive for screen reader users — we plan to add more explicit aria labels.</li>
+          <li>External links (case study sources) open in new tabs, which is announced via <code>rel="noopener"</code> and should be communicated to screen readers but may not be on all browsers.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3>Assistive Technology Tested With</h3>
+        <ul>
+          <li>NVDA (Windows) with Firefox and Chrome</li>
+          <li>VoiceOver (macOS) with Safari</li>
+          <li>Keyboard-only navigation (no mouse)</li>
+          <li>Chrome DevTools accessibility audit (Lighthouse)</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3>Text Size &amp; Display</h3>
+        <p>All text sizes are set in relative units (<code>rem</code>/<code>em</code>) so that they respond correctly to your browser's default font size setting. You can increase text size via your browser without breaking the layout.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3>Feedback &amp; Contact</h3>
+        <p>If you experience any accessibility barriers on this site, we want to hear about it. Please contact the project author through your institution's internal channels.</p>
+        <p>We aim to respond to accessibility feedback within 5 working days and to resolve issues within 30 days where technically feasible.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3>Enforcement</h3>
+        <p>If you are not satisfied with our response, you can contact the <a href="https://www.equalityadvisoryservice.com/" target="_blank" rel="noopener">Equality Advisory and Support Service (EASS)</a> in the UK.</p>
+        <p>This statement was prepared in March 2026.</p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand-name">SecurePath</p>
+      <p class="footer-year">&copy; 2026 SecurePath &mdash; Final Year Project</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="quiz.html">Quiz</a>
+      <span class="footer-sep">|</span>
+      <a href="threats.html">Threats</a>
+      <span class="footer-sep">|</span>
+      <a href="habits.html">Good Habits</a>
+      <span class="footer-sep">|</span>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div class="footer-legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="accessibility.html">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/particles.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

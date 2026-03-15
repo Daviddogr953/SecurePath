@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecurePath - Dashboard</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="cyber-lines"></div>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="homepage.html">
+      <img src="securepath.png" alt="SecurePath logo" class="brand-logo">
+    </a>
+    <nav class="topnav">
+      <a class="nav-item" href="quiz.html"><i data-lucide="brain-circuit"></i><span>Quiz</span></a>
+      <a class="nav-item" href="threats.html"><i data-lucide="shield-alert"></i><span>Threats</span></a>
+      <a class="nav-item" href="habits.html"><i data-lucide="shield-check"></i><span>Good Habits</span></a>
+      <a class="nav-item active" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+    </nav>
+  </div>
+</header>
+
+<script>lucide.createIcons();</script>
+
+<main id="main-content">
+
+  <section class="hero">
+    <h2>Training Dashboard</h2>
+    <p>Look up your quiz results by student ID or view an overview of all recorded attempts.</p>
+  </section>
+
+  <section class="how dashboard-section">
+
+    <!-- SEARCH -->
+    <div class="db-search-bar">
+      <label for="studentIdInput" class="db-label">Enter Student ID</label>
+      <div class="db-search-row">
+        <input
+          type="text"
+          id="studentIdInput"
+          class="db-input"
+          placeholder="e.g. S2153900"
+          maxlength="8"
+          aria-label="Student ID"
+          autocomplete="off"
+        />
+        <button class="btn" id="searchBtn">Look Up</button>
+        <button class="btn btn-ghost" id="clearBtn">Show All</button>
+      </div>
+      <p id="searchError" class="db-error" aria-live="polite"></p>
+    </div>
+
+    <!-- SUMMARY STATS (shown for individual lookup) -->
+    <div id="summaryCards" class="db-summary" hidden>
+      <div class="db-stat-card">
+        <span class="db-stat-label">Total Attempts</span>
+        <span class="db-stat-value" id="statAttempts">—</span>
+      </div>
+      <div class="db-stat-card">
+        <span class="db-stat-label">Average Score</span>
+        <span class="db-stat-value" id="statAvg">—</span>
+      </div>
+      <div class="db-stat-card">
+        <span class="db-stat-label">Best Score</span>
+        <span class="db-stat-value" id="statBest">—</span>
+      </div>
+      <div class="db-stat-card">
+        <span class="db-stat-label">Last Attempt</span>
+        <span class="db-stat-value" id="statLast">—</span>
+      </div>
+    </div>
+
+    <!-- RESULTS TABLE -->
+    <div class="db-table-wrap">
+      <p id="dbStatus" class="db-status" aria-live="polite">Loading results…</p>
+      <table id="resultsTable" class="db-table" hidden aria-label="Quiz results">
+        <thead>
+          <tr>
+            <th scope="col">Student ID</th>
+            <th scope="col">Score</th>
+            <th scope="col">Total</th>
+            <th scope="col">%</th>
+            <th scope="col">Category</th>
+            <th scope="col">Difficulty</th>
+            <th scope="col">Date (UTC)</th>
+            <th scope="col">Grade</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
+
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand-name">SecurePath</p>
+      <p class="footer-year">&copy; 2026 SecurePath &mdash; Final Year Project</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="quiz.html">Quiz</a>
+      <span class="footer-sep">|</span>
+      <a href="threats.html">Threats</a>
+      <span class="footer-sep">|</span>
+      <a href="habits.html">Good Habits</a>
+      <span class="footer-sep">|</span>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div class="footer-legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="accessibility.html">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/particles.js"></script>
+<script src="js/script.js"></script>
+<script>
+const STUDENT_RE = /^S\d{7}$/i;
+
+const searchBtn  = document.getElementById('searchBtn');
+const clearBtn   = document.getElementById('clearBtn');
+const input      = document.getElementById('studentIdInput');
+const errorEl    = document.getElementById('searchError');
+const statusEl   = document.getElementById('dbStatus');
+const tableEl    = document.getElementById('resultsTable');
+const tbodyEl    = document.getElementById('resultsBody');
+const summaryEl  = document.getElementById('summaryCards');
+
+function grade(pct) {
+  if (pct >= 90) return { label: 'Distinction', cls: 'grade-a' };
+  if (pct >= 70) return { label: 'Pass', cls: 'grade-b' };
+  if (pct >= 50) return { label: 'Developing', cls: 'grade-c' };
+  return { label: 'Needs Work', cls: 'grade-d' };
+}
+
+function renderRows(results) {
+  tbodyEl.innerHTML = '';
+  if (!results.length) {
+    statusEl.textContent = 'No results found.';
+    statusEl.hidden = false;
+    tableEl.hidden = true;
+    summaryEl.hidden = true;
+    return;
+  }
+
+  results.forEach(r => {
+    const g = grade(r.percentage);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="db-id">${r.student_id}</td>
+      <td>${r.score}</td>
+      <td>${r.total}</td>
+      <td><strong>${r.percentage}%</strong></td>
+      <td>${r.category}</td>
+      <td>${r.difficulty}</td>
+      <td>${r.submitted_at.split(' ')[0]}</td>
+      <td><span class="grade-badge ${g.cls}">${g.label}</span></td>
+    `;
+    tbodyEl.appendChild(tr);
+  });
+
+  statusEl.hidden = true;
+  tableEl.hidden = false;
+}
+
+function showSummary(results) {
+  if (!results.length) { summaryEl.hidden = true; return; }
+  const attempts = results.length;
+  const avg = (results.reduce((s, r) => s + r.percentage, 0) / attempts).toFixed(1);
+  const best = Math.max(...results.map(r => r.percentage));
+  const last = results[0].submitted_at.split(' ')[0];
+  document.getElementById('statAttempts').textContent = attempts;
+  document.getElementById('statAvg').textContent = avg + '%';
+  document.getElementById('statBest').textContent = best + '%';
+  document.getElementById('statLast').textContent = last;
+  summaryEl.hidden = false;
+}
+
+async function fetchResults(studentId) {
+  statusEl.textContent = 'Loading…';
+  statusEl.hidden = false;
+  tableEl.hidden = true;
+  summaryEl.hidden = true;
+  errorEl.textContent = '';
+
+  const url = studentId ? `/api/quiz/results?student_id=${encodeURIComponent(studentId)}` : '/api/quiz/results';
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Server error: ' + res.status);
+    const data = await res.json();
+    renderRows(data);
+    if (studentId) showSummary(data);
+  } catch (err) {
+    statusEl.textContent = 'Could not load results. Make sure the app is running.';
+    statusEl.hidden = false;
+  }
+}
+
+searchBtn.addEventListener('click', () => {
+  const val = input.value.trim().toUpperCase();
+  if (!STUDENT_RE.test(val)) {
+    errorEl.textContent = 'Please enter a valid student ID (S followed by 7 digits, e.g. S2153900).';
+    return;
+  }
+  errorEl.textContent = '';
+  fetchResults(val);
+});
+
+clearBtn.addEventListener('click', () => {
+  input.value = '';
+  errorEl.textContent = '';
+  summaryEl.hidden = true;
+  fetchResults('');
+});
+
+input.addEventListener('keydown', e => { if (e.key === 'Enter') searchBtn.click(); });
+
+fetchResults('');
+</script>
+</body>
+</html>

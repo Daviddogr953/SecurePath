@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecurePath - Good Habits</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-habits">
+<div class="cyber-lines"></div>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="homepage.html">
+      <img src="securepath.png" alt="SecurePath logo" class="brand-logo">
+    </a>
+    <nav class="topnav">
+      <a class="nav-item" href="quiz.html"><i data-lucide="brain-circuit"></i><span>Quiz</span></a>
+      <a class="nav-item" href="threats.html"><i data-lucide="shield-alert"></i><span>Threats</span></a>
+      <a class="nav-item active" href="habits.html"><i data-lucide="shield-check"></i><span>Good Habits</span></a>
+      <a class="nav-item" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+    </nav>
+  </div>
+</header>
+
+<script>lucide.createIcons();</script>
+
+<main id="main-content">
+
+  <section class="hero habits-hero">
+    <div class="habits-hero-text">
+      <h2>Secure Habits</h2>
+      <p>Research shows that up to 95% of cybersecurity incidents involve human error. These habits close the gap between awareness and action.</p>
+    </div>
+    <div class="habits-progress-wrap">
+      <span id="habits-progress-label" class="habits-progress-label">0 / 30 habits adopted</span>
+      <div class="habits-progress-track"><div class="habits-progress-fill" id="habits-progress-fill" style="width:0%"></div></div>
+      <span id="habits-grade" class="habits-grade"></span>
+    </div>
+    <nav class="habits-jump-nav" aria-label="Jump to section">
+      <a class="jump-pill" href="#sec-passwords"><i data-lucide="lock-keyhole"></i> Passwords</a>
+      <a class="jump-pill" href="#sec-phishing"><i data-lucide="mail-warning"></i> Phishing</a>
+      <a class="jump-pill" href="#sec-devices"><i data-lucide="monitor-smartphone"></i> Devices</a>
+      <a class="jump-pill" href="#sec-networks"><i data-lucide="wifi"></i> Networks</a>
+      <a class="jump-pill" href="#sec-data"><i data-lucide="database"></i> Data</a>
+    </nav>
+  </section>
+
+  <section class="habits-section how">
+
+    <!-- SECURITY SELF-ASSESSMENT -->
+    <div class="habit-widget" id="self-assess">
+      <div class="widget-header">
+        <i data-lucide="clipboard-check" class="habit-icon"></i>
+        <h3>Quick Security Self-Assessment</h3>
+        <span class="widget-badge">Interactive</span>
+      </div>
+      <p class="widget-desc">Answer 8 quick questions about your current habits. Get a personal security score and targeted recommendations.</p>
+
+      <div class="sa-body" id="sa-body">
+        <div class="sa-progress-row">
+          <span class="sa-step-label" id="sa-step-label">Question 1 of 8</span>
+          <div class="sa-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="sa-progress-wrap"><div class="sa-progress-bar" id="sa-progress-bar" style="width:0%"></div></div>
+        </div>
+        <div class="sa-question-area" id="sa-question-area" aria-live="polite">
+          <p class="sa-question" id="sa-question"></p>
+          <div class="sa-buttons">
+            <button class="sa-btn sa-yes" id="sa-yes" type="button">Yes</button>
+            <button class="sa-btn sa-no" id="sa-no" type="button">No</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sa-results" id="sa-results" hidden aria-live="polite">
+        <div class="sa-score-ring-wrap">
+          <svg class="sa-ring" viewBox="0 0 120 120">
+            <circle class="sa-ring-bg" cx="60" cy="60" r="52" />
+            <circle class="sa-ring-fill" id="sa-ring-fill" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="sa-score-inner">
+            <span class="sa-score-num" id="sa-score-num">0</span>
+            <span class="sa-score-of">/ 8</span>
+          </div>
+        </div>
+        <span class="sa-grade" id="sa-grade"></span>
+        <ul class="sa-feedback-list" id="sa-feedback-list"></ul>
+        <div class="sa-actions">
+          <button class="sa-retake" id="sa-retake" type="button">Retake Assessment</button>
+          <a class="sa-quiz-link" href="quiz.html">Ready to go deeper? Take the full quiz &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- PASSWORDS -->
+    <div class="habit-category" id="sec-passwords">
+      <div class="habit-cat-header">
+        <i data-lucide="lock-keyhole" class="habit-icon"></i>
+        <h3>Passwords &amp; Authentication</h3>
+      </div>
+      <div class="habit-grid">
+        <div class="habit-card" data-habit="1" id="habit-password-manager">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Use a Password Manager</h4>
+          <p>Generate and store unique, strong passwords for every account. Reusing passwords is one of the most common causes of account takeover after a data breach.</p>
+          <p class="habit-evidence">NCSC recommends password managers as the single most effective step for individuals.</p>
+        </div>
+        <div class="habit-card" data-habit="2" id="habit-mfa">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Enable Multi-Factor Authentication (MFA)</h4>
+          <p>Add a second layer of verification — an app-generated code, hardware key, or biometric. MFA blocks over 99% of automated credential attacks.</p>
+          <p class="habit-evidence">Microsoft reports MFA prevents 99.9% of account compromises (Microsoft, 2019).</p>
+        </div>
+        <div class="habit-card" data-habit="3">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Use Long Passphrases</h4>
+          <p>A passphrase like <em>river-hammer-cloud-slate</em> is both strong and memorable. Length matters more than special characters for brute-force resistance.</p>
+          <p class="habit-evidence">NIST SP 800-63B recommends prioritising length over complexity rules.</p>
+        </div>
+        <div class="habit-card" data-habit="4">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Never Share Credentials</h4>
+          <p>No legitimate IT team, helpdesk, or manager will ever ask for your password. Sharing credentials — even temporarily — breaks audit trails and creates risk.</p>
+          <p class="habit-evidence">Insider threats frequently stem from shared credentials (CISA, 2023).</p>
+        </div>
+        <div class="habit-card" data-habit="5">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Check for Breached Passwords</h4>
+          <p>Use <strong>HaveIBeenPwned.com</strong> to check whether your email or passwords have appeared in a known data breach. Change any compromised passwords immediately.</p>
+          <p class="habit-evidence">Billions of passwords are in circulation on criminal marketplaces — checking is free and takes 30 seconds (HIBP, 2024).</p>
+        </div>
+        <div class="habit-card" data-habit="6">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Use Passkeys Where Available</h4>
+          <p>Passkeys replace passwords entirely with a cryptographic key tied to your device. They are phishing-resistant by design and supported by Google, Apple, Microsoft, and most major banks.</p>
+          <p class="habit-evidence">FIDO Alliance passkeys eliminate the password entirely — the most common breach entry point (FIDO Alliance, 2023).</p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- PHISHING & EMAIL -->
+    <div class="habit-category" id="sec-phishing">
+      <div class="habit-cat-header">
+        <i data-lucide="mail-warning" class="habit-icon"></i>
+        <h3>Phishing &amp; Email Safety</h3>
+      </div>
+      <div class="habit-grid">
+        <div class="habit-card" data-habit="7" id="habit-verify-links">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Verify Before You Click</h4>
+          <p>Hover over links to see the real URL. Check the sender domain carefully — attackers use look-alike domains (e.g., micros0ft.com). When in doubt, type the URL directly into your browser.</p>
+          <p class="habit-evidence">Phishing remains the leading initial attack vector (Verizon DBIR, 2023).</p>
+        </div>
+        <div class="habit-card" data-habit="8" id="habit-report-phishing">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Report Suspicious Emails</h4>
+          <p>Forward phishing attempts to <strong>report@phishing.gov.uk</strong> (UK) and your IT/security team. Reporting helps protect the whole organisation, not just you.</p>
+          <p class="habit-evidence">The NCSC Suspicious Email Reporting Service has processed millions of reports, leading to thousands of takedowns.</p>
+        </div>
+        <div class="habit-card" data-habit="9">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Treat Urgency as a Red Flag</h4>
+          <p>Attackers create artificial urgency — "Your account will be locked in 30 minutes." Pause, breathe, and verify through an official channel before acting.</p>
+        </div>
+        <div class="habit-card" data-habit="10">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Never Enable Unexpected Macros</h4>
+          <p>Office documents asking you to "enable content" or "enable macros" are a major malware delivery mechanism. Only enable macros from verified, trusted sources.</p>
+        </div>
+        <div class="habit-card" data-habit="11">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Verify Urgent Requests by Calling Back</h4>
+          <p>If an email — even from a known sender — requests a wire transfer, credential change, or urgent action, phone the person on a number you already have. Email accounts get compromised; a phone call confirms identity.</p>
+          <p class="habit-evidence">Business Email Compromise cost US organisations $2.9B in 2023 — almost all preventable with a callback (FBI IC3, 2023).</p>
+        </div>
+        <div class="habit-card" data-habit="12">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Use Email Aliases for Sign-ups</h4>
+          <p>Use a separate email address (or an alias service like SimpleLogin or Apple Hide My Email) for newsletters and website registrations. This limits spam, breach exposure, and targeted phishing on your primary address.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEVICES -->
+    <div class="habit-category" id="sec-devices">
+      <div class="habit-cat-header">
+        <i data-lucide="monitor-smartphone" class="habit-icon"></i>
+        <h3>Devices &amp; Software</h3>
+      </div>
+      <div class="habit-grid">
+        <div class="habit-card" data-habit="13" id="habit-auto-updates">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Keep Software Updated</h4>
+          <p>Enable automatic updates for your OS, browser, and apps. Many ransomware attacks exploit known vulnerabilities that patches have already fixed — often for months.</p>
+          <p class="habit-evidence">The WannaCry ransomware attack (2017) exploited a vulnerability that had been patched two months earlier.</p>
+        </div>
+        <div class="habit-card" data-habit="14" id="habit-lock-screen">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Lock Your Screen</h4>
+          <p>Use a short screen-lock timeout — 5 minutes or less. Lock manually (Win+L / Ctrl+Cmd+Q) whenever you step away. This prevents physical access attacks.</p>
+        </div>
+        <div class="habit-card" data-habit="15">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Encrypt Your Devices</h4>
+          <p>Enable full-disk encryption (BitLocker on Windows, FileVault on Mac) so that stolen devices cannot be read without your password.</p>
+          <p class="habit-evidence">NCSC Device Security Guidance recommends encryption as a baseline for all portable devices.</p>
+        </div>
+        <div class="habit-card" data-habit="16">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Avoid Unknown USB Devices</h4>
+          <p>Never plug in a USB drive you found or received unexpectedly. Malicious USB devices can execute code silently the moment they're plugged in.</p>
+        </div>
+        <div class="habit-card" data-habit="17">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Enable Remote Wipe on Portable Devices</h4>
+          <p>Enable "Find My" on iOS/macOS or "Find My Device" on Android/Windows. If a device is lost or stolen, remote wipe clears all data before an attacker can access it.</p>
+          <p class="habit-evidence">A lost unencrypted, non-wipeable laptop was the cause of multiple NHS data breaches (ICO, 2022).</p>
+        </div>
+        <div class="habit-card" data-habit="18">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Disable Bluetooth in Public</h4>
+          <p>Bluetooth is an active attack surface — attacks like Bluebugging and BIAS allow eavesdropping or device control within range. Turn it off when not actively using it, especially in crowded public spaces.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NETWORKS -->
+    <div class="habit-category" id="sec-networks">
+      <div class="habit-cat-header">
+        <i data-lucide="wifi" class="habit-icon"></i>
+        <h3>Networks &amp; Remote Working</h3>
+      </div>
+      <div class="habit-grid">
+        <div class="habit-card" data-habit="19" id="habit-vpn">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Use a VPN on Public Wi-Fi</h4>
+          <p>Public networks in cafés, hotels, and airports can be monitored. A VPN encrypts your traffic. If a VPN isn't available, use your phone's personal hotspot instead.</p>
+        </div>
+        <div class="habit-card" data-habit="20">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Separate Work and Personal</h4>
+          <p>Avoid accessing work systems from personal, unmanaged devices. Personal devices may lack MDM controls, patching schedules, or endpoint protection.</p>
+        </div>
+        <div class="habit-card" data-habit="21">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Secure Your Home Router</h4>
+          <p>Change the default admin password on your router. Enable WPA3 or WPA2 encryption. Keep firmware updated. Disable remote management if not needed.</p>
+        </div>
+        <div class="habit-card" data-habit="22">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Be Aware in Public Spaces</h4>
+          <p>Shoulder surfing is real — someone can photograph your screen or watch you type. Use a privacy screen filter and be mindful of sensitive information on public displays.</p>
+        </div>
+        <div class="habit-card" data-habit="23">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Enable Your Device Firewall</h4>
+          <p>Turn on the built-in software firewall on every device — Windows Defender Firewall, macOS Firewall, or ufw on Linux. It blocks unsolicited inbound connections and is your first network-level defence.</p>
+          <p class="habit-evidence">NCSC Cyber Essentials lists a correctly configured firewall as one of five fundamental controls.</p>
+        </div>
+        <div class="habit-card" data-habit="24">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Use DNS-over-HTTPS (DoH)</h4>
+          <p>Standard DNS queries are unencrypted and can be intercepted or hijacked. Enable DoH in your browser (Firefox, Chrome, Edge) or OS to encrypt DNS lookups and prevent snooping.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATA & PRIVACY -->
+    <div class="habit-category" id="sec-data">
+      <div class="habit-cat-header">
+        <i data-lucide="database" class="habit-icon"></i>
+        <h3>Data &amp; Privacy</h3>
+      </div>
+      <div class="habit-grid">
+        <div class="habit-card" data-habit="25" id="habit-backup">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Back Up Regularly</h4>
+          <p>Follow the 3-2-1 rule: 3 copies, on 2 different media types, with 1 offsite/cloud backup. This is your main defence against ransomware.</p>
+          <p class="habit-evidence">Organisations that maintained offline backups recovered from ransomware without paying ransom (Microsoft DART, 2021).</p>
+        </div>
+        <div class="habit-card" data-habit="26">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Minimise What You Share Online</h4>
+          <p>Attackers use OSINT — publicly available information from LinkedIn, social media, and company directories — to craft targeted phishing and social engineering attacks.</p>
+        </div>
+        <div class="habit-card" data-habit="27">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Review App Permissions</h4>
+          <p>Regularly check which apps have access to your camera, microphone, location, and contacts. Revoke permissions that aren't necessary for the app to function.</p>
+        </div>
+        <div class="habit-card" data-habit="28">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Know Your Reporting Channels</h4>
+          <p>Know who to contact if you suspect an incident — IT helpdesk, security team, or your manager. Early reporting significantly limits the damage of a breach.</p>
+          <p class="habit-evidence">Mean time to identify a breach is 207 days — early reporting dramatically cuts this (IBM Cost of a Data Breach, 2023).</p>
+        </div>
+        <div class="habit-card" data-habit="29">
+          <span class="habit-tag tag-essential">Essential</span>
+          <h4>Shred Sensitive Documents</h4>
+          <p>Paper printouts, bank statements, payslips, and anything with your name/account details must be shredded before disposal. Dumpster diving is a real and simple attack technique.</p>
+          <p class="habit-evidence">Physical document theft contributed to 6% of UK data breaches reported to the ICO in 2023.</p>
+        </div>
+        <div class="habit-card" data-habit="30">
+          <span class="habit-tag tag-good">Good Practice</span>
+          <h4>Audit Your Social Media Privacy Settings</h4>
+          <p>Check who can see your posts, profile, workplace, connections, and location on LinkedIn, Instagram, and Facebook. Attackers mine public profiles to craft personalised phishing and social engineering attacks.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- RESEARCH CALLOUT -->
+  <section class="research-callout how">
+    <div class="research-inner">
+      <h3>What Research Tells Us</h3>
+      <div class="research-grid">
+        <div class="research-stat">
+          <span class="stat-number">95%</span>
+          <span class="stat-label">of cybersecurity breaches involve human error</span>
+          <span class="stat-source">IBM Cyber Security Intelligence Index</span>
+        </div>
+        <div class="research-stat">
+          <span class="stat-number">207</span>
+          <span class="stat-label">days average to identify a data breach</span>
+          <span class="stat-source">IBM Cost of a Data Breach Report, 2023</span>
+        </div>
+        <div class="research-stat">
+          <span class="stat-number">99.9%</span>
+          <span class="stat-label">of account attacks blocked by MFA</span>
+          <span class="stat-source">Microsoft Security, 2019</span>
+        </div>
+        <div class="research-stat">
+          <span class="stat-number">36%</span>
+          <span class="stat-label">of breaches involved phishing as the initial vector</span>
+          <span class="stat-source">Verizon DBIR, 2023</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand-name">SecurePath</p>
+      <p class="footer-year">&copy; 2026 SecurePath &mdash; Final Year Project</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="quiz.html">Quiz</a>
+      <span class="footer-sep">|</span>
+      <a href="threats.html">Threats</a>
+      <span class="footer-sep">|</span>
+      <a href="habits.html">Good Habits</a>
+      <span class="footer-sep">|</span>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div class="footer-legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="accessibility.html">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/particles.js"></script>
+<script src="js/script.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/utils.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Awareness Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Optional background effect (same as homepage) -->
+<div class="cyber-lines"></div>
+
+<header class="site-header">
+  <div class="nav-shell">
+    <!-- Brand inside the pill bar -->
+    <a class="brand" href="homepage.html">
+      <img src="securepath.png" alt="SecurePath logo" class="brand-logo">
+    </a>
+
+    <!-- Links -->
+    <nav class="topnav">
+
+      <a class="nav-item active" href="quiz.html">
+        <i data-lucide="brain-circuit"></i><span>Quiz</span>
+      </a>
+
+      <a class="nav-item" href="threats.html">
+        <i data-lucide="shield-alert"></i><span>Threats</span>
+      </a>
+
+      <a class="nav-item" href="habits.html">
+        <i data-lucide="shield-check"></i><span>Good Habits</span>
+      </a>
+      <a class="nav-item" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+    </nav>
+  </div>
+</header>
+
+  <main id="main-content" class="quiz-page">
+    <section class="quiz-layout">
+
+      <!-- LEFT: controls / progress -->
+      <aside class="quiz-side">
+        <div class="panel">
+          <h3>Training Setup</h3>
+
+          
+          <label class="field">
+            <span>Your Student ID</span>
+            <input type="text" id="studentIdField" placeholder="e.g. S2153900" maxlength="8"
+              style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,240,255,0.22);background:rgba(0,0,0,0.45);color:#d8ecff;outline:none;font-family:'Orbitron',sans-serif;font-size:0.85rem;letter-spacing:0.06em;text-transform:uppercase;box-sizing:border-box;"
+              aria-label="Student ID format S followed by 7 digits" autocomplete="off"/>
+            <span style="font-size:0.75rem;color:rgba(0,240,255,0.55);margin-top:2px;display:block;">Results saved to dashboard.</span>
+          </label>
+
+<label class="field">
+            <span>Category</span>
+            <select id="categorySelect">
+              <option value="all">All</option>
+              <option value="phishing">Phishing</option>
+              <option value="passwords">Passwords</option>
+              <option value="social">Social Engineering</option>
+              <option value="devices">Devices & Remote Work</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Difficulty</span>
+            <select id="difficultySelect">
+              <option value="all">Mixed</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+
+          <div class="mini">
+            <div>
+              <span class="muted">Question</span>
+              <div id="qCounter" class="big" aria-live="polite" aria-label="Question number">1 / 10</div>
+            </div>
+
+            <div>
+              <span class="muted">Score</span>
+              <div id="scoreMini" class="big" aria-live="polite" aria-label="Current score">0</div>
+            </div>
+          </div>
+
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Quiz progress">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: main quiz -->
+      <section class="quiz-main">
+        <div class="quiz-card">
+          <div class="quiz-top">
+            <h2>Cyber Awareness Quiz</h2>
+            <p class="muted">Scenario-based training to build safer habits.</p>
+          </div>
+
+          <!-- Question meta bar: category | difficulty | visual indicator | progress -->
+          <div id="q-meta" class="q-meta" hidden aria-hidden="true">
+            <span id="q-cat-badge" class="q-cat-badge"></span>
+            <span id="q-diff-badge" class="q-diff-badge"></span>
+            <span id="q-vis-badge" class="q-vis-badge">&#128247; Visual</span>
+            <span id="q-num" class="q-num"></span>
+          </div>
+
+          <!-- Timer bar -->
+          <div id="q-timer-wrap" class="q-timer-wrap" hidden aria-hidden="true">
+            <div class="q-timer-track"><div id="q-timer-bar" class="q-timer-bar"></div></div>
+            <span id="q-timer-label" class="q-timer-label">45</span>
+          </div>
+
+          <!-- KEEP these IDs (your JS needs them) -->
+          <div id="scenarioVisual" class="scenario-visual" hidden role="img" aria-label="Interactive cybersecurity scenario image with annotated red flags"></div>
+          <div id="question" class="question" aria-live="polite" aria-atomic="true"></div>
+          <div id="answers" class="answers" role="group" aria-label="Answer choices"></div>
+
+          <!-- New: feedback area (optional for later JS upgrades) -->
+          <div id="feedback" class="feedback" aria-live="polite" aria-atomic="true"></div>
+          <p class="sr-only" id="keyHint">Tip: press keys 1, 2, 3 or 4 to select an answer</p>
+
+          <div class="quiz-actions">
+            <button id="nextBtn" class="btn" aria-label="Go to next question">Next</button>
+          </div>
+
+          <div id="score" class="score"></div>
+
+          <!-- Post-quiz navigation (shown on completion) -->
+          <div id="quiz-complete-nav" class="quiz-complete-nav" hidden>
+            <p class="qcn-label">What would you like to do next?</p>
+            <div class="qcn-buttons">
+              <button class="qcn-btn qcn-retake" id="retakeBtn" type="button">
+                <i data-lucide="rotate-ccw"></i>
+                <span>Retake Quiz</span>
+              </button>
+              <a class="qcn-btn qcn-threats" href="threats.html">
+                <i data-lucide="shield-alert"></i>
+                <span>Explore Real Threats</span>
+              </a>
+              <a class="qcn-btn qcn-dashboard" href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                <span>View My Results</span>
+              </a>
+              <a class="qcn-btn qcn-home" href="homepage.html">
+                <i data-lucide="house"></i>
+                <span>Back to Home</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+ <footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand-name">SecurePath</p>
+      <p class="footer-year">&copy; 2026 SecurePath &mdash; Final Year Project</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="quiz.html">Quiz</a>
+      <span class="footer-sep">|</span>
+      <a href="threats.html">Threats</a>
+      <span class="footer-sep">|</span>
+      <a href="habits.html">Good Habits</a>
+      <span class="footer-sep">|</span>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div class="footer-legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="accessibility.html">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="js/quiz.js"></script>
+  <script>
+  lucide.createIcons();
+  localStorage.setItem("securepath_quizTopic", "phishing");
+</script>
+<script src="js/particles.js"></script>
+</body>
+</html>
